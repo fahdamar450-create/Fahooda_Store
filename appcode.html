@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Elite Gaming Injector v9.4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #00ffcc; --bg: #05070a; --surface: #0f1218; }
+        body { background: var(--bg); color: white; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+        
+        /* Security Header */
+        .secure-header { background: rgba(0, 255, 204, 0.1); padding: 8px; text-align: center; font-size: 0.7rem; border-bottom: 1px solid var(--primary); color: var(--primary); }
+
+        .app-container { max-width: 500px; margin: 20px auto; padding: 15px; }
+        .card { background: var(--surface); border-radius: 15px; padding: 25px; border: 1px solid #1f2937; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        
+        .game-icon { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--primary); margin-bottom: 15px; }
+        input, select { width: 100%; padding: 15px; margin: 10px 0; background: #000; border: 1px solid #333; color: white; border-radius: 8px; font-size: 1rem; text-align: center; }
+        
+        .btn-glow { background: var(--primary); color: var(--bg); border: none; padding: 15px; width: 100%; border-radius: 8px; font-weight: 900; cursor: pointer; margin-top: 15px; box-shadow: 0 0 15px rgba(0, 255, 204, 0.4); }
+
+        /* Terminal Logs */
+        #terminal { background: #000; color: var(--primary); font-family: monospace; font-size: 0.75rem; padding: 15px; border-radius: 8px; text-align: left; height: 120px; overflow-y: auto; display: none; margin-top: 20px; border: 1px solid #222; }
+
+        /* Verification Screen */
+        #verify-screen { display: none; }
+        .verify-box { border: 2px dashed var(--primary); padding: 20px; border-radius: 10px; margin-top: 20px; background: rgba(0, 255, 204, 0.05); }
+    </style>
+</head>
+<body>
+
+<div class="secure-header">SECURE CONNECTION: TLS 1.3 | AES-256 BIT ENCRYPTION | 2FA READY</div>
+
+<div class="app-container">
+    <div class="card" id="main-card">
+        <h2 style="color: var(--primary);">مركز الشحن المباشر</h2>
+        <p style="font-size: 0.8rem; color: #8b949e;">اختر اللعبة وأدخل الـ ID للبدء</p>
+        
+        <select id="game">
+            <option value="PUBG">PUBG MOBILE (UC)</option>
+            <option value="EFOOTBALL">eFootball (Coins)</option>
+            <option value="FC">FC Mobile (Points)</option>
+        </select>
+        
+        <input type="text" id="playerid" placeholder="أدخل الـ Player ID">
+        
+        <select id="amount">
+            <option value="5000">5,000 قطعة (آمن)</option>
+            <option value="10000">10,000 قطعة (مخاطرة متوسطة)</option>
+        </select>
+
+        <button class="btn-glow" onclick="startInjection()">تفعيل الشحن الآن</button>
+        
+        <div id="terminal"></div>
+    </div>
+
+    <div class="card" id="verify-screen">
+        <h2 style="color: #ffcc00;">التحقق الأمني الأخير</h2>
+        <p>لمنع الحظر (Anti-Ban)، يرجى إكمال عملية التحقق البشري لفك تشفير البيانات وإرسالها إلى حسابك.</p>
+        <div class="verify-box">
+            <p style="font-size: 0.9rem;">اضغط على الزر أدناه لإكمال آخر خطوة</p>
+            <button class="btn-glow" style="background: #ffcc00;" onclick="finalStep()">تحقق الآن (Human Verify)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function log(text) {
+        const term = document.getElementById('terminal');
+        term.innerHTML += `> ${text}<br>`;
+        term.scrollTop = term.scrollHeight;
+    }
+
+    function startInjection() {
+        const id = document.getElementById('playerid').value;
+        if(id.length < 4) return alert("ID غير صالح");
+
+        document.getElementById('terminal').style.display = 'block';
+        log("تهيئة بروتوكول TLS 1.3...");
+        setTimeout(() => log("الاتصال بـ API اللعبة المستهدفة..."), 1000);
+        setTimeout(() => log("تجاوز جدار الحماية (Firewall Bypass)..."), 2000);
+        setTimeout(() => log("حقن العملات الرقمية بنجاح..."), 3500);
+        setTimeout(() => {
+            document.getElementById('main-card').style.display = 'none';
+            document.getElementById('verify-screen').style.display = 'block';
+        }, 5000);
+    }
+
+    function finalStep() {
+        window.location.href = "https://www.google.com"; // ضع رابط عرض التحقق الخاص بك هنا
+    }
+</script>
+
+</body>
+</html>
